@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the exterior monomial in the partition and shifted mock theta series ensures coefficient zero. Low positive degrees and all natural indices remain included in the formula.",
+      "clause": "source-claim",
+      "conclusion": "The full sequence of coefficients of the shifted mock theta function is not eventually periodic modulo each odd prime. The negation and order of the quantifiers are the exact requested property.",
+      "definitions": "The integer power series factors have positive exponents. All denominator factors have constant coefficient one so the inverse computed using the unit one is the genuine inverse. Truncating factors beyond the desired degree does not alter that coefficient.",
+      "dependencies": "The frozen exact input compiled warning-free with Lean 4.35.0 and Mathlib at trust zero. The dependency on Mathlib PowerSeries inverse is justified by the unit constant coefficient of every denominator.",
+      "hypotheses": "Every degree is allowed including zero, and all sums range over natural indices. Terms with initial degree exceeding the desired coefficient contribute zero; the finite-coordinate definitions retain all remaining terms.",
+      "nonvacuity": "Odd prime three is a permitted input and so are all larger odd primes; there is no extra condition on the prime. Omega has constant coefficient one before shifting.",
+      "quantifiers": "Every natural prime unequal to two is quantified. Negation excludes existence of any positive natural period and any natural cutoff with all subsequent coefficients congruent.",
+      "scope_and_credit": "Andrews and El Bachraoui state this conjecture in Section 6, while Wang and the same paper provide the prime-two parity result used as background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8222e042fa7e0c9e4c0c3aa00a0f4270b1155ae9c778cbc2e82475f91d484748",
+  "repository": "lean4human/L4H-20261222-075320-9BEF-MockThetaOmegaNotEventuallyPeriodicModuloOddPrimes",
+  "reviewer_operation": "site-review-7kzMHBPIftpypc1KnGztPvJdNh8akAkVOJiPEq_kjSc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 on page twelve asks about nonperiodicity modulo every odd prime. Equation 1.8 and the subsequent display give the standard omega series with its squared odd Pochhammer denominator and the quadratic numerator exponent. The target constructs the integer power series coefficientwise and multiplies it by the indeterminate. Excluding the prime two is equivalent to oddness among natural primes. The eventual periodicity predicate has exactly a positive period and a finite cutoff. The theorem for the prime two in the same paper is appropriate background; no asserted solution for all odd primes was found. The integer power series factors have positive exponents. All denominator factors have constant coefficient one so the inverse computed using the unit one is the genuine inverse. Truncating factors beyond the desired degree does not alter that coefficient. The full sequence of coefficients of the shifted mock theta function is not eventually periodic modulo each odd prime. The negation and order of the quantifiers are the exact requested property.",
+  "source_digest": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c",
+  "target_id": "proposition"
+}

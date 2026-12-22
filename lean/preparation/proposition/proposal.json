@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime p, the coefficients of qω(q) are not eventually periodic modulo p.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 2 → ¬ EventuallyPeriodicMod qOmegaCoeff p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7b838932369e68e7db9b7d57f7db3e698ca520e",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for all odd primes, with the mock theta function defined as an integer power series coefficient by coefficient and eventual periodicity defined as in the edition.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui pose this as Conjecture 1 of the selected edition. For the prime two the statement holds: Liuquan Wang determined the parity of these coefficients in 2021, and Corollary 3 of the edition gives another proof. Remark 2 of the edition notes that the congruence results of S. Ahlgren and B. Kim and of N. Andersen on mock theta functions do not by themselves settle eventual periodicity.",
+      "motivation": "A proof would show that the coefficients of this mock theta function never settle into a repeating pattern modulo any odd prime, extending the parity result for the prime two. A counterexample would give an odd prime modulo which the coefficients eventually repeat.",
+      "statement": "Let $\\omega(q)=\\sum_{n\\ge0}\\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}$ be Ramanujan's third-order mock theta function and write $q\\,\\omega(q)=\\sum_{n\\ge0}a(n)q^n$. For every odd prime $p$, the sequence $a(n)$ is not eventually periodic modulo $p$: there are no integers $T\\ge1$ and $N_0\\ge0$ such that $a(n+T)\\equiv a(n)\\pmod p$ for all $n\\ge N_0$.",
+      "title": "Coefficients of Ramanujan's mock theta function omega are not eventually periodic modulo odd primes"
+    },
+    "zh": {
+      "contribution": "Lean 命题涵盖所有奇素数，其中模拟 theta 函数按系数定义为整系数幂级数，最终周期性的定义与本版一致。",
+      "credit": "George E. Andrews 与 Mohamed El Bachraoui 在本版中提出这一猜想，即猜想 1。对素数二该结论成立：Liuquan Wang 于 2021 年确定了这些系数的奇偶性，本版推论 3 给出另一证明。本版注 2 指出，S. Ahlgren 与 B. Kim 以及 N. Andersen 关于模拟 theta 函数的同余结果本身并不能解决最终周期性问题。",
+      "motivation": "证明将表明该模拟 theta 函数的系数模任何奇素数都不会最终进入重复模式，从而推广素数二的奇偶性结果；反例将给出一个奇素数，使系数模它最终重复。",
+      "statement": "设 $\\omega(q)=\\sum_{n\\ge0}\\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}$ 为拉马努金的三阶模拟 theta 函数，记 $q\\,\\omega(q)=\\sum_{n\\ge0}a(n)q^n$。对每个奇素数 $p$，序列 $a(n)$ 模 $p$ 不是最终周期的：不存在整数 $T\\ge1$ 与 $N_0\\ge0$，使得对所有 $n\\ge N_0$ 都有 $a(n+T)\\equiv a(n)\\pmod p$。",
+      "title": "拉马努金模拟 theta 函数 omega 的系数模奇素数不是最终周期的"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-075320-9BEF-MockThetaOmegaNotEventuallyPeriodicModuloOddPrimes",
+  "review_scope": {
+    "boundary_cases": "The prime two is excluded, as in the conjecture, and is settled separately in Remark 2. Composite moduli are not part of the claim. Every period of at least one and every starting index are ruled out.",
+    "correspondence": {
+      "conclusion": "The coefficients of q times the mock theta function omega are not eventually periodic modulo p.",
+      "correspondence": "The finite sum over n up to N gives the full coefficient of degree N of omega, since the summand of index n starts at degree two n times n plus one. EventuallyPeriodicMod matches the definition of eventual periodicity in the edition, with a period of at least one and a starting index of at least zero, and its negation states that no such pair exists.",
+      "definitions": "minusPoch 1 m is the product of the factors one minus q to the odd powers from one to two m minus one. omegaTerm n multiplies q to the power two n times n plus one by the square of the inverse of minusPoch 1 of n plus one. mockOmega adds these summands coefficient by coefficient, and qOmegaCoeff m is the coefficient of degree m of q times mockOmega. EventuallyPeriodicMod a m holds when some period of at least one and some starting index make every later term congruent modulo m to the term one period later.",
+      "hypotheses": "p is an odd prime.",
+      "reviewer": "site-review-7kzMHBPIftpypc1KnGztPvJdNh8akAkVOJiPEq_kjSc",
+      "scope": "Every odd prime.",
+      "source_statement": "Page 12, Section 6, Conjecture 1: For every odd prime p, the coefficients of qω(q) are not eventually periodic modulo p."
+    },
+    "dependencies": "Mathlib with file-scope definitions of finite q-Pochhammer products, the inverse of a power series whose coefficient of degree zero is one, Ramanujan's mock theta function omega, the limit series C of the two-color partition series, the signed series with a parameter, the least common multiple of the first odd numbers and eventual periodicity modulo an integer.",
+    "domains": "Primes are natural numbers. Coefficients are integers indexed by natural numbers, and congruences are taken in the integers.",
+    "nonvacuity": "Odd primes exist, for example three, so the claim asserts the absence of any eventual period for infinitely many moduli.",
+    "preparer": "site-publication-a7b838932369e68e7db9b7d57f7db3e698ca520e",
+    "reviewer": "site-review-7kzMHBPIftpypc1KnGztPvJdNh8akAkVOJiPEq_kjSc",
+    "source_sha256": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c",
+    "target_digest": "0246980c6a841a2c76998bce9fa54ca6b3e580fdaae496daeb93b375bff66db2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Page 12, Section 6, Conjecture 1",
+    "path": "README.md",
+    "prior_credit": "George E. Andrews and Mohamed El Bachraoui pose this as Conjecture 1 of the selected edition. For the prime two the statement holds: Liuquan Wang determined the parity of these coefficients in 2021, and Corollary 3 of the edition gives another proof. Remark 2 of the edition notes that the congruence results of S. Ahlgren and B. Kim and of N. Andersen on mock theta functions do not by themselves settle eventual periodicity.",
+    "revision": "a7b838932369e68e7db9b7d57f7db3e698ca520e",
+    "sha256": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c"
+  },
+  "source_digest": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c",
+  "sources": {
+    "README.md": {
+      "sha256": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The product of the factors `1 + q ^ (a + 2 * j)` over `j < n`, the q-Pochhammer symbol\n`(-q ^ a; q ^ 2)_n` as an integer power series. -/\nnoncomputable def plusPoch (a n : ℕ) : PowerSeries ℤ :=\n  ∏ j ∈ Finset.range n, (1 + X ^ (a + 2 * j))\n\n/-- The product of the factors `1 - q ^ (a + 2 * j)` over `j < n`, the q-Pochhammer symbol\n`(q ^ a; q ^ 2)_n` as an integer power series. -/\nnoncomputable def minusPoch (a n : ℕ) : PowerSeries ℤ :=\n  ∏ j ∈ Finset.range n, (1 - X ^ (a + 2 * j))\n\n/-- The inverse of an integer power series whose coefficient of degree zero is one. -/\nnoncomputable def invOne (f : PowerSeries ℤ) : PowerSeries ℤ :=\n  invOfUnit f 1\n\n/-- A sequence of integers is eventually periodic modulo `m` with a period `T ≥ 1`: some `N₀`\nsatisfies `a (n + T) ≡ a n [ZMOD m]` for every `n ≥ N₀`. -/\ndef EventuallyPeriodicMod (a : ℕ → ℤ) (m : ℤ) : Prop :=\n  ∃ T N₀ : ℕ, 1 ≤ T ∧ ∀ n : ℕ, N₀ ≤ n → a (n + T) ≡ a n [ZMOD m]\n\n/-- The summand `q ^ (2n(n+1)) / ((q; q ^ 2)_(n+1)) ^ 2` of Ramanujan's third-order mock theta\nfunction omega. -/\nnoncomputable def omegaTerm (n : ℕ) : PowerSeries ℤ :=\n  X ^ (2 * n * (n + 1)) * invOne (minusPoch 1 (n + 1)) ^ 2\n\n/-- Ramanujan's mock theta function omega, the sum of `omegaTerm n` over all `n ≥ 0`, given\ncoefficientwise: a summand with `n > N` has no term of degree at most `N`. -/\nnoncomputable def mockOmega : PowerSeries ℤ :=\n  PowerSeries.mk fun N => ∑ n ∈ Finset.range (N + 1), coeff N (omegaTerm n)\n\n/-- The coefficient of `q ^ m` in `q * omega(q)`. -/\nnoncomputable def qOmegaCoeff (m : ℕ) : ℤ :=\n  coeff m (X * mockOmega)\n\n/-- Conjecture 1 of the selected edition: for every odd prime `p`, the coefficients of\n`q * omega(q)` are not eventually periodic modulo `p`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 2 → ¬ EventuallyPeriodicMod qOmegaCoeff p\n",
+    "state": "preparing",
+    "target_digest": "0246980c6a841a2c76998bce9fa54ca6b3e580fdaae496daeb93b375bff66db2"
+  },
+  "target_id": "proposition"
+}
