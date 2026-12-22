@@ -9,5 +9,34 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-075320-9BEF-MockThetaOmegaNotEventuallyPeriodicModuloOddPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0246980c6a841a2c76998bce9fa54ca6b3e580fdaae496daeb93b375bff66db2",
+      "source": {
+        "revision": "a7b838932369e68e7db9b7d57f7db3e698ca520e",
+        "path": "README.md",
+        "sha256": "9422ab186d3242554c1eb554381427592b88c4b763b7cdf3f69192a84c3fa27c",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Page 12, Section 6, Conjecture 1",
+        "prior_credit": "George E. Andrews and Mohamed El Bachraoui pose this as Conjecture 1 of the selected edition. For the prime two the statement holds: Liuquan Wang determined the parity of these coefficients in 2021, and Corollary 3 of the edition gives another proof. Remark 2 of the edition notes that the congruence results of S. Ahlgren and B. Kim and of N. Andersen on mock theta functions do not by themselves settle eventual periodicity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\omega(q)=\\sum_{n\\ge0}\\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}$ be Ramanujan's third-order mock theta function and write $q\\,\\omega(q)=\\sum_{n\\ge0}a(n)q^n$. For every odd prime $p$, the sequence $a(n)$ is not eventually periodic modulo $p$: there are no integers $T\\ge1$ and $N_0\\ge0$ such that $a(n+T)\\equiv a(n)\\pmod p$ for all $n\\ge N_0$.",
+          "title": "Coefficients of Ramanujan's mock theta function omega are not eventually periodic modulo odd primes",
+          "value": "A proof would show that the coefficients of this mock theta function never settle into a repeating pattern modulo any odd prime, extending the parity result for the prime two. A counterexample would give an odd prime modulo which the coefficients eventually repeat."
+        },
+        "zh": {
+          "statement": "设 $\\omega(q)=\\sum_{n\\ge0}\\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}$ 为拉马努金的三阶模拟 theta 函数，记 $q\\,\\omega(q)=\\sum_{n\\ge0}a(n)q^n$。对每个奇素数 $p$，序列 $a(n)$ 模 $p$ 不是最终周期的：不存在整数 $T\\ge1$ 与 $N_0\\ge0$，使得对所有 $n\\ge N_0$ 都有 $a(n+T)\\equiv a(n)\\pmod p$。",
+          "title": "拉马努金模拟 theta 函数 omega 的系数模奇素数不是最终周期的",
+          "value": "证明将表明该模拟 theta 函数的系数模任何奇素数都不会最终进入重复模式，从而推广素数二的奇偶性结果；反例将给出一个奇素数，使系数模它最终重复。"
+        }
+      }
+    }
+  }
 }
